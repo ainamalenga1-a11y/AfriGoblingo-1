@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AfriGoblingo</title>
+<style>
+body {
+  font-family: Arial;
+  background: linear-gradient(#7B5CFA, #FF4D8D);
+  color: white;
+  text-align: center;
+}
+.lesson-btn {
+  background: white;
+  color: black;
+  padding: 15px;
+  margin: 10px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.card {
+  background: white;
+  color: black;
+  padding: 15px;
+  margin: 10px;
+  border-radius: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🦁 AfriGoblingo</h1>
+<p>Learn African languages the fun way</p>
+
+<div class="lesson-btn" onclick="showLesson('greetings')">🌍 Greetings</div>
+<div class="lesson-btn" onclick="showLesson('numbers')">🔢 Numbers</div>
+
+<div id="greetings" class="lesson">
+  <div class="card">
+    <b>Hello</b> <span onclick="speak('Hello')">🔊</span><br>
+    Oshiwambo → Ongiini?<br>
+    Otjiherero → Omae?<br>
+    Silozi → U li bwanji?<br>
+    Khoekhoegowab → ǃGâi
+  </div>
+</div>
+
+<div id="numbers" class="lesson" style="display:none;">
+  <div class="card">
+    <b>One</b> <span onclick="speak('One')">🔊</span><br>
+    Oshiwambo → imwe<br>
+    Otjiherero → imwe<br>
+    Silozi → silili<br>
+    Khoekhoegowab → ǀgui
+  </div>
+</div>
+
+<script>
+function showLesson(id){
+  document.getElementById('greetings').style.display='none';
+  document.getElementById('numbers').style.display='none';
+  document.getElementById(id).style.display='block';
+}
+
+function speak(text){
+  let msg = new SpeechSynthesisUtterance(text);
+  speechSynthesis.speak(msg);
+}
+</script>
+
+</body>
+</html>
